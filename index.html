@@ -141,7 +141,7 @@
                             <span class="date font-mono">Jun 2026 &mdash; Aug 2026 | Los Angeles, CA</span>
                         </div>
                         <ul class="work-list">
-                            <li>Fixed cross-case answer leakage in the team's LLM copilot cache by scoping keys to case ID and extracted entities; added in-flight request coalescing, cutting token spend <strong>~25%</strong> on the test workload.</li>
+                            <li>Fixed cross-case answer leakage in the team's LLM copilot cache by scoping keys to case ID and extracted entities; added in-flight request coalescing, cutting token spend <strong>~25%</strong> in replay benchmarks.</li>
                             <li>Built the OCR extraction module for a document-AI pipeline, emitting schema-constrained JSON validated against SQL records with mismatches routed to human review; raised field accuracy from <strong>85% to 93%</strong> (200-doc sample).</li>
                             <li>Built a 150-question RAG eval set and harness to tune chunking and top-k, raising recall@5 from <strong>70% to 82%</strong>.</li>
                         </ul>
@@ -335,9 +335,9 @@
                         </div>
 
                         <ul class="project-points">
-                            <li>LLM inference gateway for OpenAI, Gemini, vLLM and Ollama with streaming, timeouts and credential isolation.</li>
-                            <li>Adaptive concurrency control and circuit breakers: <strong>99.4% success</strong> at 100 concurrent clients (45.2 RPS, 120 ms p95 overhead) under provider failures.</li>
-                            <li>Evaluated on 3.2M WildChat conversations: estimated API cost down <strong>54.2%</strong> while keeping 98.8% of baseline quality.</li>
+                            <li>OpenAI-compatible gateway over OpenAI, Gemini and local models, with circuit breakers and failover.</li>
+                            <li>Shares circuit-breaker state across replicas in Redis, with response caching and in-flight deduplication.</li>
+                            <li>Cascade routing tries a cheaper model first and escalates when the response scores below a threshold.</li>
                         </ul>
                         
                         <div class="tech-stack-pills">
